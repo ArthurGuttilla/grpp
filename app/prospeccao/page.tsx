@@ -101,10 +101,10 @@ export default function ProspeccaoPage() {
                     baixo: "bg-slate-100 text-slate-600",
                   };
                   return (
-                    <Card
+                    <div
                       key={prospect.clientId}
-                      className={`cursor-pointer hover:shadow-md transition-shadow ${selected === prospect.clientId ? "border-indigo-400 shadow-md" : ""} ${prospect.contacted ? "opacity-60" : ""}`}
                       onClick={() => setSelected(prospect.clientId === selected ? null : prospect.clientId)}
+                      className={`bg-white rounded-xl border border-slate-200 shadow-sm cursor-pointer hover:shadow-md transition-shadow ${selected === prospect.clientId ? "border-indigo-400 shadow-md" : ""} ${prospect.contacted ? "opacity-60" : ""}`}
                     >
                       <CardContent className="p-4">
                         <div className="flex items-start gap-4">
@@ -143,7 +143,7 @@ export default function ProspeccaoPage() {
                           </div>
                         </div>
                       </CardContent>
-                    </Card>
+                    </div>
                   );
                 })}
             </div>
