@@ -38,9 +38,10 @@ async function searchTropicalia(query: string): Promise<{ chunks: string[]; sour
 
     const data = await response.json();
     const chunks: string[] = (data.results || []).map((r: { content: string }) => r.content).filter(Boolean);
-    const sources: string[] = [...new Set(
+    const sourcesSet = new Set<string>(
       (data.results || []).map((r: { source?: string }) => r.source).filter(Boolean) as string[]
-    )];
+    );
+    const sources: string[] = Array.from(sourcesSet);
 
     return { chunks, sources };
   } catch (error) {
